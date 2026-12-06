@@ -10,7 +10,7 @@ export default function TimerDisplay({
   const seconds = String(remainingTime % 60).padStart(2, "0");
 
   if (remainingTime <= 15) {
-    return <div className="heading timer-pulse text-center">{seconds}</div>;
+    return <div className="heading timer-pulse m-auto text-center">{seconds}</div>;
   }
 
   const hours = Math.floor(remainingTime / 3600);
