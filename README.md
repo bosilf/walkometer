@@ -22,4 +22,3 @@ Run `npm run dev` to open the app at http://localhost:3000.
 ## Test feedback
 
 The unit tests cover wheel limits, time formats and button callbacks. The integration tests cover starting, rejecting zero, confirming reset and switching between Pause and Resume. A useful next test would advance a fake clock through zero and check that **Done** and **Start a new timer** appear together. The tests don't check whether the scroll wheel lines up visually on a phone.
-# walkometer
