@@ -66,39 +66,42 @@ export default function CircularCountdown() {
           />
         </div>
       ) : (
-        <form onSubmit={startTimer} className="gap-6 mx-auto grid grid-cols-[1fr_auto_1fr]">
-            <label
-              id="hours-label"
-              className="text-center text-ink/50 font-nunito font-semibold uppercase text-xs tracking-widest"
-            >
-              Hours
-            </label>
-            <label
-              id="minutes-label"
-              className="text-center col-start-3 text-ink/50 font-nunito font-semibold uppercase text-xs tracking-widest"
-            >
-              Minutes
-            </label>
-            <TimeWheel
-              labelledBy="hours-label"
-              unit="hour"
-              count={24}
-              initialValue={0}
-              onChange={setHours}
-            />
-            <div
-              className="heading col-start-2 row-start-2 row-span-1 my-auto"
-              aria-hidden="true"
-            >
-              :
-            </div>
-            <TimeWheel
-              labelledBy="minutes-label"
-              unit="minute"
-              count={60}
-              initialValue={0}
-              onChange={setMinutes}
-            />
+        <form
+          onSubmit={startTimer}
+          className="gap-6 mx-auto grid grid-cols-[1fr_auto_1fr]"
+        >
+          <label
+            id="hours-label"
+            className="text-center text-ink/50 font-nunito font-semibold uppercase text-xs tracking-widest"
+          >
+            Hours
+          </label>
+          <label
+            id="minutes-label"
+            className="text-center col-start-3 text-ink/50 font-nunito font-semibold uppercase text-xs tracking-widest"
+          >
+            Minutes
+          </label>
+          <TimeWheel
+            labelledBy="hours-label"
+            unit="hour"
+            count={24}
+            initialValue={0}
+            onChange={setHours}
+          />
+          <div
+            className="heading col-start-2 row-start-2 row-span-1 my-auto"
+            aria-hidden="true"
+          >
+            :
+          </div>
+          <TimeWheel
+            labelledBy="minutes-label"
+            unit="minute"
+            count={60}
+            initialValue={0}
+            onChange={setMinutes}
+          />
           <button type="submit" className="button col-span-full w-full">
             Start Walkometer
           </button>
