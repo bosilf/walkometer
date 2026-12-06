@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+main {
+  @apply inline-flex flex-col items-start justify-start self-stretch;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes timer-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.2);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.timer-pulse {
+  animation: timer-pulse 1s ease-out infinite;
+}
+
+.section {
+  @apply flex w-full flex-col items-start justify-start gap-6 overflow-hidden px-6 py-10 md:px-8 md:py-15 lg:px-25;
+}
+
+.heading {
+  @apply justify-start self-stretch font-nunito text-4xl leading-10 font-extrabold text-pretty text-ink first-letter:capitalize;
+}
+
+.tag {
+  @apply rounded-full bg-surface-violet px-3.5 py-2 font-sans text-xs font-semibold text-ink;
+}
+
+.scroll-item {
+  @apply font-nunito m-auto w-fit text-ink font-black text-2xl snap-center flex flex-col items-center justify-center;
+}
+
+.scroll-container {
+  @apply w-20 relative inset-shadow-sm/100 inset-shadow-surface-yellow overflow-y-auto snap-y snap-mandatory scrollbar-none bg-surface-yellow rounded-2xl;
+}
+
+.button {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink inline-flex h-14 items-center justify-center gap-4 self-stretch rounded-4xl bg-accent px-6 font-sans text-base font-semibold text-white transition-all duration-200 hover:cursor-pointer hover:bg-indigo-700;
+}
+.button-ask {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink inline-flex h-14 items-center justify-center gap-4 self-stretch rounded-4xl bg-amber-800 px-6 font-sans text-base font-semibold text-white transition-all duration-200 hover:cursor-pointer hover:bg-indigo-700;
+}
+
+@theme inline {
+  --color-canvas: #fffdf5;
+  --color-surface-violet: #e4dcff;
+  --color-surface-yellow: #f8e77c;
+  --color-ink: #252050;
+  --color-accent: #5246e5;
+  --font-sans: var(--font-sans);
+  --font-dm-sans: var(--font-dm-sans-family), sans-serif;
+  --font-nunito: var(--font-nunito-family), sans-serif;
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
